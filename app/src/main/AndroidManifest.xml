@@ -3,6 +3,7 @@
     <uses-feature android:name="android.hardware.camera.any" android:required="true" />
     <uses-permission android:name="android.permission.CAMERA" />
     <application android:allowBackup="true" android:label="Operation Vision" android:supportsRtl="true" android:theme="@style/AppTheme">
+        <activity android:name=".CameraDiagnosticsActivity" android:exported="false" />
         <activity android:name=".MainActivity" android:configChanges="orientation|screenSize" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
