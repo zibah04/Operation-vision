@@ -2,6 +2,7 @@ package com.zibah04.operationvision
 
 import android.Manifest
 import android.content.ContentValues
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.provider.MediaStore
@@ -29,8 +30,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var previewView: PreviewView
     private lateinit var statusText: TextView
     private lateinit var captureButton: Button
-    private var imageCapture: ImageCapture? = null
     private lateinit var cameraExecutor: ExecutorService
+    private var imageCapture: ImageCapture? = null
 
     private val permissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) startCamera() else {
@@ -72,6 +73,11 @@ class MainActivity : AppCompatActivity() {
             setTextColor(0xFFE6E6E6.toInt())
         }
         top.addView(statusText)
+        top.addView(Button(this).apply {
+            text = "CAMERA DIAGNOSTICS"
+            isAllCaps = false
+            setOnClickListener { startActivity(Intent(this@MainActivity, CameraDiagnosticsActivity::class.java)) }
+        })
         root.addView(top, FrameLayout.LayoutParams(-1, -2, Gravity.TOP))
         captureButton = Button(this).apply {
             text = "CAPTURE"
